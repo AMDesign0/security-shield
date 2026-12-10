@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Security Shield</string>
+	<key>CFBundleExecutable</key>
+	<string>SecurityShield</string>
+	<key>CFBundleIconFile</key>
+	<string>security shield</string>
+	<key>CFBundleIconName</key>
+	<string>security shield</string>
+	<key>CFBundleIdentifier</key>
+	<string>dev.shield.SecurityShield</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Security Shield</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.7</string>
+	<key>CFBundleVersion</key>
+	<string>7</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Security Shield asks for your approval before it enables the macOS firewall.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Security Shield scans new files on your Desktop for malware.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Security Shield scans new files in your Downloads folder for malware.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>GPLv3. Runs Objective-See tools, ClamAV, and YARA as separate processes.</string>
+	<key>SUAutomaticallyUpdate</key>
+	<false/>
+	<key>SUEnableAutomaticChecks</key>
+	<false/>
+	<key>SUEnableSystemProfiling</key>
+	<false/>
+	<key>SURequireSignedFeed</key>
+	<true/>
+	<key>SUSignedFeedFailureExpirationInterval</key>
+	<integer>0</integer>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+	<key>ShieldReleaseChannel</key>
+	<string>Beta</string>
+</dict>
+</plist>

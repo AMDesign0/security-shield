@@ -1,0 +1,157 @@
+{
+  "": {
+    "dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/SecurityShield.d",
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/SecurityShield.o",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/primary.swiftdeps"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/App.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/App.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/App~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/App.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/App.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/AppState.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AppState.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AppState~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AppState.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AppState.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/AppUpdater.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AppUpdater.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AppUpdater~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AppUpdater.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AppUpdater.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/AuditLog.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AuditLog.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AuditLog~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AuditLog.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AuditLog.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/FileIdentity.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/FileIdentity.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/FileIdentity~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/FileIdentity.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/FileIdentity.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/FolderWatcher.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/FolderWatcher.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/FolderWatcher~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/FolderWatcher.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/FolderWatcher.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/Installer.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Installer.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Installer~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Installer.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Installer.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/Notifier.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Notifier.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Notifier~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Notifier.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Notifier.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/ProtectionDetector.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ProtectionDetector.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ProtectionDetector~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ProtectionDetector.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ProtectionDetector.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/ProtectionModule.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ProtectionModule.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ProtectionModule~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ProtectionModule.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ProtectionModule.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/QuarantineStore.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/QuarantineStore.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/QuarantineStore~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/QuarantineStore.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/QuarantineStore.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/ScanEngine.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ScanEngine.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ScanEngine~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ScanEngine.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ScanEngine.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/Seed.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Seed.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Seed~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Seed.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Seed.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/Settings.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Settings.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Settings~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Settings.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Settings.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/Shell.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Shell.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Shell~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Shell.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Shell.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Core/ThreatProcessResponse.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ThreatProcessResponse.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ThreatProcessResponse~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ThreatProcessResponse.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ThreatProcessResponse.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Design/Theme.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Theme.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Theme~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Theme.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/Theme.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Views/ActivityView.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ActivityView.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ActivityView~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ActivityView.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ActivityView.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Views/AllowlistView.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AllowlistView.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AllowlistView~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AllowlistView.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/AllowlistView.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Views/DashboardView.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/DashboardView.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/DashboardView~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/DashboardView.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/DashboardView.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Views/MenuPanelView.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/MenuPanelView.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/MenuPanelView~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/MenuPanelView.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/MenuPanelView.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Views/OverviewView.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/OverviewView.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/OverviewView~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/OverviewView.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/OverviewView.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Views/QuarantineView.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/QuarantineView.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/QuarantineView~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/QuarantineView.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/QuarantineView.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Views/ScanResultsView.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ScanResultsView.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ScanResultsView~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ScanResultsView.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/ScanResultsView.dia"
+  },
+  "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/Sources/SecurityShield/Views/SettingsView.swift": {
+    "object": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/SettingsView.swift.o",
+    "swiftmodule": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/SettingsView~partial.swiftmodule",
+    "swift-dependencies": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/SettingsView.swiftdeps",
+    "diagnostics": "/Users/aharon/.config/freebuff-desktop/local-projects/9f2b8aa2-b248-4a7a-ab0b-f2f624ea6e63/.build/arm64-apple-macosx/release/SecurityShield.build/SettingsView.dia"
+  }
+}

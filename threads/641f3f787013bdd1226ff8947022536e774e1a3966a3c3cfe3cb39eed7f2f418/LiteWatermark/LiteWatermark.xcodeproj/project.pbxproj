@@ -1,0 +1,222 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 70;
+	objects = {
+
+/* Begin PBXProject section */
+		08FB7793FE84155DC02AAC07 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = C3845030206A9C8100C21C7D /* Build configuration section */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C384502F206A9C8100C21C7D;
+			productRefGroup = C384502F206A9C8100C21C7D;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8D1107260486CEB800E47090 /* LiteWatermark */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXGroup section */
+		C384502F206A9C8100C21C7D = {
+			isa = PBXGroup;
+			children = (
+				2F7A4A0B2011111000000001 /* LiteWatermark */,
+				C384502F206A9C8100C21C7D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C384502F206A9C8100C21C7D /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			children = (
+				8D1107320486CEB800E47090 /* LiteWatermark.app */,
+			);
+			sourceTree = "<group>";
+		};
+		2F7A4A0B2011111000000001 /* LiteWatermark */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LiteWatermark;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8D1107260486CEB800E47090 /* LiteWatermark */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C01FCF4A08A954540054242B1 /* Build configuration section */;
+			buildPhases = (
+				8D1107290486CEB800E47090 /* Sources */,
+				8D11072C0486CEB800E47090 /* Frameworks */,
+				8D11072E0486CEB800E47090 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				2F7A4A0B2011111000000001 /* LiteWatermark */,
+			);
+			name = LiteWatermark;
+			productInstallPath = "$(HOME)/Applications";
+			productName = LiteWatermark;
+			productReference = 8D1107320486CEB800E47090 /* LiteWatermark.app */;
+			productType = com.apple.product-type.application;
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXBuildFile section (empty — synchronized groups auto-include) */
+/* Begin PBXBuildRule section (empty) */
+
+/* Begin PBXSourcesBuildPhase section */
+		8D1107290486CEB800E47090 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8D11072C0486CEB800E47090 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8D11072E0486CEB800E47090 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		8D1107320486CEB800E47090 /* LiteWatermark.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = LiteWatermark.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin XCBuildConfiguration section */
+		C3845031206A9C8100C21C7D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		C3845032206A9C8100C21C7D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		8D11072F0486CEB800E47090 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = "";
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LiteWatermark/Support/Info.plist;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.litewatermark.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				XCODE_ATTRIBUTE_ARCHS = "arm64 x86_64";
+				ARCHS = "arm64 x86_64";
+			};
+			name = Debug;
+		};
+		8D1107300486CEB800E47090 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LiteWatermark/Support/Info.plist;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.litewatermark.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				ARCHS = "arm64 x86_64";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C3845030206A9C8100C21C7D /* Build configuration section */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C3845031206A9C8100C21C7D /* Debug */,
+				C3845032206A9C8100C21C7D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C01FCF4A08A954540054242B1 /* Build configuration section */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8D11072F0486CEB800E47090 /* Debug */,
+				8D1107300486CEB800E47090 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 08FB7793FE84155DC02AAC07 /* Project object */;
+}
