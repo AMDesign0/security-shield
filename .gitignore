@@ -1,0 +1,21 @@
+# macOS system files
+.DS_Store
+._*
+
+# Swift Package Manager and build output
+.build/
+.swiftpm/
+build/
+dist/
+*.xcodeproj/xcuserdata/
+
+# Local environment and secrets
+.env
+.env.*
+*.pem
+*.p12
+*.cer
+secrets/
+
+# Local tool state
+threads/
