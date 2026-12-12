@@ -54,8 +54,9 @@ struct SecurityShieldApp: App {
 enum CommandLineScan {
     static func printStatus() {
         let semaphore = DispatchSemaphore(value: 0)
-        ProtectionDetector().snapshot { values in
-            for module in ProtectionDetector().modules(from: values) {
+        let detector = ProtectionDetector()
+        detector.snapshot(clamAVPaused: Settings().clamAVPaused) { modules in
+            for module in modules {
                 print("\(module.kind.rawValue): \(module.status.label) — \(module.detail)")
             }
             semaphore.signal()
@@ -71,7 +72,9 @@ enum CommandLineScan {
             print("File not found: \(path)")
             exit(2)
         }
-        let outcome = ScanEngine.scan(file: url, useYARA: true, rulesFolder: Seed.rulesFolder)
+        let outcome = ScanEngine.scan(
+            file: url, useYARA: true, rulesFolder: Seed.rulesFolder, useClamAV: !Settings().clamAVPaused
+        )
         print("File: \(outcome.fileName)")
         print("Engines: \(outcome.engines.joined(separator: ", "))")
         print("SHA-256: \(outcome.sha256)")

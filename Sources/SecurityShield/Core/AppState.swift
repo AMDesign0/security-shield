@@ -4,15 +4,24 @@ import AppKit
 final class AppState: ObservableObject {
     static let shared = AppState()
 
+    struct EngineNotice {
+        let title: String
+        let message: String
+    }
+
     @Published private(set) var modules: [ProtectionModule] = ProtectionModule.placeholders
     @Published private(set) var quarantine: [QuarantineItem] = []
     @Published private(set) var events: [AuditEntry] = []
     @Published var scanResults: [ScanOutcome]? = nil
     @Published private(set) var scanActivity: String? = nil
     @Published private(set) var lastCheck = Date()
+    @Published private(set) var isRefreshing = false
     @Published private(set) var installerBusy = false
     @Published private(set) var installerOutput: [String] = []
+    @Published private var busyEngines: Set<ModuleKind> = []
     @Published var showInstallerSheet = false
+    @Published var showClamAVDetails = false
+    @Published var engineNotice: EngineNotice?
     @Published var setupHint: String? = nil
 
     let settings = Settings()
@@ -27,13 +36,14 @@ final class AppState: ObservableObject {
     private var timer: Timer?
     private var updateTimer: Timer?
     private var installerAction: String?
+    private var refreshPending = false
     private var started = false
     private var pendingAutomaticScans: Set<URL> = []
     private var automaticScanInProgress = false
 
     // MARK: - Derived state
 
-    var activeCount: Int { modules.filter { $0.status == .active }.count }
+    var activeCount: Int { modules.filter { $0.status.isProtected }.count }
     var allActive: Bool { !modules.isEmpty && activeCount == modules.count }
     var missingModules: [ProtectionModule] { modules.filter { $0.status == .notInstalled } }
 
@@ -82,8 +92,16 @@ final class AppState: ObservableObject {
             if success && self.installerAction == "update" {
                 self.settings.lastSignatureUpdate = Date()
                 self.audit.add(.update, "ClamAV signatures updated.")
+            } else if success && self.installerAction == "stop" {
+                self.settings.clamAVPaused = true
+                self.audit.add(.system, "ClamAV stopped.")
+            } else if success && (self.installerAction == "start" || self.installerAction == "setup") {
+                self.settings.clamAVPaused = false
+                self.audit.add(.system, "ClamAV started.")
             } else if success {
                 self.audit.add(.system, "Install or setup finished.")
+            } else if self.installerAction == "start" || self.installerAction == "stop" {
+                self.audit.add(.system, "Could not \(self.installerAction == "start" ? "start" : "stop") ClamAV. Check the service output.")
             } else {
                 self.audit.add(.system, "Install or setup did not finish.")
             }
@@ -148,12 +166,21 @@ final class AppState: ObservableObject {
     // MARK: - Status
 
     func refresh() {
-        detector.snapshot { [weak self] values in
-            guard let self else { return }
-            let modules = self.detector.modules(from: values)
+        guard !isRefreshing else {
+            refreshPending = true
+            return
+        }
+        isRefreshing = true
+        detector.snapshot(clamAVPaused: settings.clamAVPaused) { [weak self] modules in
             DispatchQueue.main.async {
+                guard let self else { return }
                 self.modules = modules
                 self.lastCheck = Date()
+                self.isRefreshing = false
+                if self.refreshPending {
+                    self.refreshPending = false
+                    self.refresh()
+                }
             }
         }
     }
@@ -195,7 +222,10 @@ final class AppState: ObservableObject {
                         : "Scanning \(file.lastPathComponent) (\(index + 1) of \(files.count))"
                 }
 
-                var outcome = ScanEngine.scan(file: file, useYARA: useYARA, rulesFolder: rules, maxBytes: maxBytes)
+                var outcome = ScanEngine.scan(
+                    file: file, useYARA: useYARA, rulesFolder: rules, maxBytes: maxBytes,
+                    useClamAV: !self.settings.clamAVPaused
+                )
 
                 if outcome.isThreat {
                     do {
@@ -358,6 +388,63 @@ final class AppState: ObservableObject {
 
     // MARK: - Management actions
 
+    func isEngineBusy(_ kind: ModuleKind) -> Bool {
+        busyEngines.contains(kind) || (kind == .clamd && installerBusy)
+    }
+
+    func start(_ kind: ModuleKind) { setRunning(true, kind: kind) }
+
+    func stop(_ kind: ModuleKind) { setRunning(false, kind: kind) }
+
+    private func setRunning(_ running: Bool, kind: ModuleKind) {
+        guard !isEngineBusy(kind), let module = modules.first(where: { $0.kind == kind }),
+              running ? module.canStart : module.canStop else { return }
+
+        if kind == .clamd {
+            installerAction = running ? "start" : "stop"
+            installerBusy = true
+            installerOutput = []
+            showInstallerSheet = true
+            if running {
+                installer.startClamd()
+            } else {
+                installer.stopClamd()
+            }
+            return
+        }
+
+        busyEngines.insert(kind)
+        let completion: (String?) -> Void = { [weak self] error in
+            guard let self else { return }
+            self.busyEngines.remove(kind)
+            if let error {
+                self.reportEngineError(running ? "start" : "stop", kind: kind, detail: error)
+            } else {
+                self.audit.add(.system, "\(kind.title) \(running ? "started" : "stopped").")
+            }
+            self.refresh()
+        }
+        if kind == .firewall {
+            FirewallProtection.setEnabled(running, completion: completion)
+        } else {
+            let finished: (Result<Void, Error>) -> Void = { [weak self] result in
+                switch result {
+                case .success: completion(nil)
+                case .failure(VendorProtection.Failure.actionRequired(let instructions)):
+                    self?.busyEngines.remove(kind)
+                    self?.engineNotice = EngineNotice(title: kind.title, message: instructions)
+                    self?.refresh()
+                case .failure(let error): completion(error.localizedDescription)
+                }
+            }
+            if running {
+                VendorProtection.start(kind, completion: finished)
+            } else {
+                VendorProtection.stop(kind, completion: finished)
+            }
+        }
+    }
+
     func install(_ kind: ModuleKind) {
         guard !installerBusy else { return }
         installerAction = "install"
@@ -390,15 +477,6 @@ final class AppState: ObservableObject {
         installer.setupClamAV()
     }
 
-    func startClamd() {
-        guard !installerBusy else { return }
-        installerAction = "start"
-        installerBusy = true
-        installerOutput = []
-        showInstallerSheet = true
-        installer.startClamd()
-    }
-
     func updateSignatures() {
         guard !installerBusy else { return }
         installerAction = "update"
@@ -408,18 +486,27 @@ final class AppState: ObservableObject {
         installer.updateSignatures()
     }
 
-    func enableFirewall() {
-        guard !installerBusy else { return }
-        installerAction = "firewall"
-        installerBusy = true
-        installerOutput = []
-        showInstallerSheet = true
-        installer.enableFirewall()
+    func open(_ kind: ModuleKind) {
+        switch kind {
+        case .clamd:
+            showClamAVDetails = true
+        case .firewall:
+            if !NSWorkspace.shared.open(FirewallProtection.settingsURL) {
+                reportEngineError("open", kind: kind, detail: "System Settings could not open the firewall pane.")
+            }
+        default:
+            VendorProtection.open(kind) { [weak self] result in
+                if case .failure(let error) = result {
+                    self?.reportEngineError("open", kind: kind, detail: error.localizedDescription)
+                }
+            }
+        }
     }
 
-    func open(_ kind: ModuleKind) {
-        guard let appName = kind.appName else { return }
-        NSWorkspace.shared.open(URL(fileURLWithPath: "/Applications/\(appName).app"))
+    private func reportEngineError(_ action: String, kind: ModuleKind, detail: String) {
+        let message = "Could not \(action) \(kind.title). \(detail)"
+        engineNotice = EngineNotice(title: "Engine Action Failed", message: message)
+        audit.add(.system, message)
     }
 
     // MARK: - Alerts

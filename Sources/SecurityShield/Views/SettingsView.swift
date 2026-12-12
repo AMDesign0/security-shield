@@ -5,6 +5,8 @@ struct SettingsView: View {
     @EnvironmentObject private var state: AppState
     @ObservedObject var settings: Settings
     @ObservedObject private var appUpdater = AppUpdater.shared
+    @State private var launchAtLogin = LaunchAtLogin.isEnabled
+    @State private var loginItemError: String?
 
     var body: some View {
         ScrollView {
@@ -43,6 +45,22 @@ struct SettingsView: View {
                             .labelsHidden()
                             .toggleStyle(.switch)
                             .controlSize(.small)
+                    }
+                }
+
+                GroupBoxCard(title: "Startup") {
+                    SettingRow(
+                        title: "Start at login",
+                        subtitle: loginItemError
+                            ?? "Start Security Shield automatically when you log in to this Mac."
+                    ) {
+                        Toggle("Start at login", isOn: Binding(
+                            get: { launchAtLogin },
+                            set: { updateLaunchAtLogin($0) }
+                        ))
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                        .controlSize(.small)
                     }
                 }
 
@@ -242,6 +260,19 @@ struct SettingsView: View {
             }
             .padding(Design.pagePadding)
             .frame(maxWidth: 780, alignment: .leading)
+        }
+    }
+
+    private func updateLaunchAtLogin(_ enabled: Bool) {
+        do {
+            try LaunchAtLogin.set(enabled)
+            launchAtLogin = LaunchAtLogin.isEnabled
+            loginItemError = enabled && !launchAtLogin
+                ? "macOS did not accept the login item. Add Security Shield under System Settings → General → Login Items."
+                : nil
+        } catch {
+            launchAtLogin = LaunchAtLogin.isEnabled
+            loginItemError = "Could not change the login item: \(error.localizedDescription)"
         }
     }
 }

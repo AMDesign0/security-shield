@@ -58,12 +58,6 @@ struct OverviewView: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.regular)
-                } else if !state.allActive {
-                    Button("Check Again") {
-                        state.refresh()
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.regular)
                 }
                 Text("No telemetry. Everything stays on this Mac.")
                     .font(.system(size: 10))
@@ -113,53 +107,49 @@ struct ModuleCard: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            HStack(spacing: 8) {
-                Spacer()
-                action
-            }
+            actions
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
     }
 
-    @ViewBuilder
-    private var action: some View {
-        switch module.status {
-        case .notInstalled:
-            Button("Install") {
-                state.install(module.kind)
-            }
-            .buttonStyle(.bordered)
-            .controlSize(.small)
-        case .inactive:
-            switch module.kind {
-            case .clamd:
-                HStack(spacing: 6) {
-                    if module.detail.localizedCaseInsensitiveContains("database") {
-                        Button("Set Up") { state.setupClamAV() }
-                            .buttonStyle(.bordered)
-                            .controlSize(.small)
-                    }
-                    Button("Start") { state.startClamd() }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
+    private var actions: some View {
+        let isBusy = state.isEngineBusy(module.kind)
+
+        return VStack(alignment: .trailing, spacing: 8) {
+            HStack(spacing: 8) {
+                if isBusy {
+                    ProgressView()
+                        .accessibilityLabel("Updating \(module.kind.title)")
                 }
-            case .firewall:
-                Button("Enable") { state.enableFirewall() }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-            default:
+
+                Spacer(minLength: 0)
+
+                Button("Start") { state.start(module.kind) }
+                    .disabled(isBusy || !module.canStart)
+                    .accessibilityLabel("Start \(module.kind.title)")
+
+                Button("Stop") { state.stop(module.kind) }
+                    .disabled(isBusy || !module.canStop)
+                    .accessibilityLabel("Stop \(module.kind.title)")
+
                 Button("Open") { state.open(module.kind) }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+                    .disabled(!module.canOpen)
+                    .accessibilityLabel("Open \(module.kind.title)")
             }
-        case .active:
-            if module.kind.onDemand {
-                Button("Open") { state.open(module.kind) }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+
+            if module.status == .notInstalled {
+                Button("Install") { state.install(module.kind) }
+                    .disabled(state.installerBusy || isBusy)
+                    .accessibilityLabel("Install \(module.kind.title)")
+            } else if module.needsSetup {
+                Button("Set Up") { state.setupClamAV() }
+                    .disabled(state.installerBusy || isBusy)
+                    .accessibilityLabel("Set up \(module.kind.title)")
             }
         }
+        .buttonStyle(.bordered)
+        .controlSize(.small)
     }
 }
 

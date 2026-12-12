@@ -61,6 +61,29 @@ struct DashboardView: View {
                 }
                 .help("Scan a file or folder")
             }
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    state.refresh()
+                } label: {
+                    HStack(spacing: 6) {
+                        if state.isRefreshing {
+                            ProgressView()
+                                .controlSize(.small)
+                                .accessibilityHidden(true)
+                        } else {
+                            Image(systemName: "arrow.clockwise")
+                                .accessibilityHidden(true)
+                        }
+                        Text("Refresh")
+                    }
+                    .fixedSize()
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.regular)
+                .disabled(state.isRefreshing)
+                .keyboardShortcut("r", modifiers: .command)
+                .help("Refresh protection status")
+            }
         }
         .sheet(isPresented: scanSheetBinding) {
             ScanResultsView(results: state.scanResults ?? [])
@@ -70,12 +93,28 @@ struct DashboardView: View {
             InstallerSheet()
                 .environmentObject(state)
         }
+        .sheet(isPresented: $state.showClamAVDetails) {
+            ClamAVDetailsView()
+                .environmentObject(state)
+        }
+        .alert(state.engineNotice?.title ?? "Protection", isPresented: engineNoticeBinding) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(state.engineNotice?.message ?? "")
+        }
     }
 
     private var scanSheetBinding: Binding<Bool> {
         Binding(
             get: { state.scanResults != nil },
             set: { if !$0 { state.scanResults = nil } }
+        )
+    }
+
+    private var engineNoticeBinding: Binding<Bool> {
+        Binding(
+            get: { state.engineNotice != nil },
+            set: { if !$0 { state.engineNotice = nil } }
         )
     }
 
