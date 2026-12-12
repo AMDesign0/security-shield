@@ -4,8 +4,8 @@ set -euo pipefail
 
 CONFIG="${1:-release}"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-REPOSITORY="${SHIELD_GITHUB_REPOSITORY:-}"
-UPDATE_KEY="${SHIELD_UPDATE_PUBLIC_KEY:-}"
+REPOSITORY="${SHIELD_GITHUB_REPOSITORY:-AMDesign0/security-shield}"
+UPDATE_KEY="${SHIELD_UPDATE_PUBLIC_KEY:-QRDfGToI8cMVqp+7LuYoPeBjnsocJC13TTu1NgG8Q8Y=}"
 IDENTITY="${SHIELD_SIGNING_IDENTITY:--}"
 
 if [[ -n "$REPOSITORY" || -n "$UPDATE_KEY" ]]; then
