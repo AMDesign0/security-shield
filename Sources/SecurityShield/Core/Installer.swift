@@ -17,6 +17,14 @@ final class Installer {
 
     var hasHomebrew: Bool { brewPath != nil }
 
+    private var clamBrewPath: String? {
+        if let prefix = ClamAVService.prefix {
+            let executable = "\(prefix)/bin/brew"
+            if FileManager.default.isExecutableFile(atPath: executable) { return executable }
+        }
+        return brewPath
+    }
+
     // MARK: - Public actions
 
     func install(_ kinds: [ModuleKind]) {
@@ -62,7 +70,7 @@ final class Installer {
     }
 
     func setupClamAV() {
-        guard let brew = brewPath else {
+        guard let brew = clamBrewPath else {
             emit("Homebrew is not installed. Download it from https://brew.sh and try again.")
             finish(false)
             return
@@ -70,7 +78,7 @@ final class Installer {
         let script = PackageScript.header + """
         PREFIX=$("\(brew)" --prefix)
         ETC="$PREFIX/etc/clamav"
-        if [ ! -x "$PREFIX/bin/clamd" ]; then
+        if [ ! -x "$PREFIX/sbin/clamd" ] && [ ! -x "$PREFIX/bin/clamd" ]; then
           echo '› Installing ClamAV…'
           "\(brew)" install clamav
         fi
@@ -80,25 +88,18 @@ final class Installer {
           /usr/bin/sed -i '' '/^Example/d' "$ETC/freshclam.conf"
           echo '› Created freshclam.conf'
         fi
-        \(PackageScript.ensureClamd(brew))
+        \(PackageScript.ensureClamd)
         echo '› Downloading the signature database. The first download is large.'
-        "$PREFIX/bin/freshclam" --config-file="$ETC/freshclam.conf" || true
-        echo '› Starting the ClamAV daemon as a background service…'
-        "\(brew)" services restart clamav
-        sleep 4
-        if "$PREFIX/bin/clamdscan" --config-file="$ETC/clamd.conf" --ping=1; then
-          echo 'ClamAV is ready.'
-        else
-          echo 'ClamAV did not start. Last log lines:'
-          tail -n 12 "$PREFIX/var/log/clamav.log" 2>/dev/null
-          exit 1
+        if ! "$PREFIX/bin/freshclam" --config-file="$ETC/freshclam.conf"; then
+          echo '› The signature download failed. Checking whether the existing database can be used.'
         fi
+        \(PackageScript.waitForClamd(brew))
         """
         run(script)
     }
 
     func updateSignatures() {
-        guard let brew = brewPath else {
+        guard let brew = clamBrewPath else {
             emit("Homebrew is not installed.")
             finish(false)
             return
@@ -115,42 +116,42 @@ final class Installer {
     }
 
     func startClamd() {
-        guard let brew = brewPath else {
+        guard let brew = clamBrewPath else {
             emit("Homebrew is not installed.")
             finish(false)
             return
         }
         let script = PackageScript.header + """
         PREFIX=$("\(brew)" --prefix)
-        \(PackageScript.ensureClamd(brew))
-        "\(brew)" services restart clamav
-        sleep 4
-        if "$PREFIX/bin/clamdscan" --config-file="$PREFIX/etc/clamav/clamd.conf" --ping=1; then
-          echo 'ClamAV daemon is running.'
-        else
-          echo 'ClamAV did not start. Last log lines:'
-          tail -n 12 "$PREFIX/var/log/clamav.log" 2>/dev/null
+        ETC="$PREFIX/etc/clamav"
+        if [ ! -x "$PREFIX/bin/clamdscan" ]; then
+          echo 'ClamAV is not installed. Run Set Up ClamAV first.'
           exit 1
         fi
+        \(PackageScript.ensureClamd)
+        \(PackageScript.waitForClamd(brew))
         """
         run(script)
     }
 
-    func enableFirewall() {
-        guard !isBusy else { return }
-        isBusy = true
-        emit("macOS will ask for your administrator password.")
-
-        let command = "do shell script \"/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on\" with administrator privileges"
-        let result = Shell.run("/usr/bin/osascript", ["-e", command], timeout: 120)
-        isBusy = false
-        if result.status == 0 {
-            emit("Firewall enabled.")
-            finish(true)
-        } else {
-            emit(result.combined.isEmpty ? "Could not enable the firewall." : result.combined)
-            finish(false)
-        }
+    func stopClamd() {
+        let brew = clamBrewPath
+        let script = PackageScript.header + """
+        \(PackageScript.clamdJobCheck)
+        if has_system_clamd; then
+          echo 'ClamAV is running as a system service. Stop it with the tool that registered the service.'
+          exit 1
+        fi
+        if has_user_clamd; then
+          \(brew.map { "\"\($0)\" services stop --max-wait=15 clamav" } ?? "echo 'Homebrew is required to stop the registered ClamAV service.'; exit 1")
+        fi
+        if has_user_clamd || /usr/bin/pgrep -x clamd >/dev/null 2>&1; then
+          echo 'A ClamAV daemon is still running. Stop it with the tool that started it.'
+          exit 1
+        fi
+        echo 'ClamAV daemon is stopped.'
+        """
+        run(script)
     }
 
     func cancel() {
@@ -218,19 +219,48 @@ final class Installer {
 private enum PackageScript {
     static let header = "#!/bin/sh\nset -eu -o pipefail\n"
 
-    /// Homebrew ships a clamd.conf with every option commented out, so clamd cannot start.
-    /// Write a small working configuration when the file has no socket set.
-    static func ensureClamd(_ brew: String) -> String {
+    static let clamdJobCheck = """
+    SHIELD_UID=$(/usr/bin/id -u)
+    has_clamd_job() {
+      for label in \(ClamAVService.launchLabels.joined(separator: " ")); do
+        if /bin/launchctl print "$1/$label" >/dev/null 2>&1; then return 0; fi
+      done
+      return 1
+    }
+    has_system_clamd() { has_clamd_job system; }
+    has_user_clamd() { has_clamd_job "gui/$SHIELD_UID" || has_clamd_job "user/$SHIELD_UID"; }
+    """
+
+    static func waitForClamd(_ brew: String) -> String {
         """
-        PREFIX=$("\(brew)" --prefix)
-        ETC="$PREFIX/etc/clamav"
+        \(clamdJobCheck)
+        if ! has_system_clamd && ! has_user_clamd && ! /usr/bin/pgrep -x clamd >/dev/null 2>&1; then
+          echo '› Starting the ClamAV daemon as a background service…'
+          "\(brew)" services start clamav
+        fi
+        echo '› Waiting for ClamAV to finish loading its signature database…'
+        if "$PREFIX/bin/clamdscan" --config-file="$ETC/clamd.conf" --ping=30:2; then
+          echo 'ClamAV is ready.'
+        else
+          echo 'ClamAV did not respond. Check its service and logs from Open on the dashboard.'
+          /usr/bin/tail -n 12 "$PREFIX/var/log/clamav.log" 2>/dev/null || true
+          exit 1
+        fi
+        """
+    }
+
+    /// A new setup needs a socket and signature database. Leave custom configurations intact.
+    static let ensureClamd = """
         mkdir -p "$PREFIX/var/run/clamav" "$PREFIX/var/tmp" "$PREFIX/var/log"
-        if ! /usr/bin/grep -qE '^[[:space:]]*LocalSocket[[:space:]]' "$ETC/clamd.conf" 2>/dev/null; then
+        if [ ! -e "$ETC/clamd.conf" ] || /usr/bin/cmp -s "$ETC/clamd.conf" "$ETC/clamd.conf.sample"; then
+          SHIELD_CLAMD_CONFIG=$(/usr/bin/mktemp "$ETC/clamd.conf.XXXXXX")
+          trap '/bin/rm -f "$SHIELD_CLAMD_CONFIG"' EXIT
           {
             printf '%s\\n' "LocalSocket $PREFIX/var/run/clamav/clamd.sock"
             printf '%s\\n' "LocalSocketMode 660"
             printf '%s\\n' "DatabaseDirectory $PREFIX/var/lib/clamav"
             printf '%s\\n' "TemporaryDirectory $PREFIX/var/tmp"
+            printf '%s\\n' "ConcurrentDatabaseReload no"
             printf '%s\\n' "LogFile $PREFIX/var/log/clamav.log"
             printf '%s\\n' "LogTime yes"
             printf '%s\\n' "LogFileMaxSize 5M"
@@ -238,9 +268,9 @@ private enum PackageScript {
             printf '%s\\n' "MaxFileSize 100M"
             printf '%s\\n' "MaxScanSize 400M"
             printf '%s\\n' "AlertExceedsMax yes"
-          } > "$ETC/clamd.conf"
+          } > "$SHIELD_CLAMD_CONFIG"
+          /bin/mv -f "$SHIELD_CLAMD_CONFIG" "$ETC/clamd.conf"
           echo '› Wrote a working clamd.conf'
         fi
         """
-    }
 }

@@ -21,8 +21,11 @@ struct ScanOutcome: Identifiable {
 enum ScanEngine {
     private typealias EngineResult = (detections: [String], engines: [String], error: String?)
 
-    static func scan(file: URL, useYARA: Bool, rulesFolder: URL, maxBytes: Int64? = nil) -> ScanOutcome {
+    static func scan(file: URL, useYARA: Bool, rulesFolder: URL, maxBytes: Int64? = nil, useClamAV: Bool = true) -> ScanOutcome {
         let file = file.standardizedFileURL
+        guard useClamAV || useYARA else {
+            return .incomplete(file, "No scan engine is enabled.")
+        }
         guard let identity = FileIdentity(at: file) else {
             return .incomplete(file, "Only regular files can be scanned.")
         }
@@ -30,7 +33,7 @@ enum ScanEngine {
             return .incomplete(file, "Skipped because the file exceeds the configured size limit.")
         }
 
-        let clam = scanWithClamAV(file: file)
+        let clam: EngineResult = useClamAV ? scanWithClamAV(file: file) : ([], [], nil)
         let yara: EngineResult = useYARA ? scanWithYARA(file: file, rulesFolder: rulesFolder) : ([], [], nil)
 
         guard let hash = Seed.sha256(file, matching: identity), FileIdentity(at: file) == identity else {
@@ -49,12 +52,18 @@ enum ScanEngine {
     }
 
     private static func scanWithClamAV(file: URL) -> EngineResult {
-        if let clamdscan = Shell.findTool("clamdscan") {
-            let result = Shell.run(clamdscan, ["--fdpass", "--no-summary", "--stdout", file.path], timeout: 120)
-            let daemonUnavailable = ["can't connect", "could not connect", "failed to connect", "clamd.conf", "can't parse"]
-                .contains { result.combined.localizedCaseInsensitiveContains($0) }
-            if result.status != 2 || !daemonUnavailable {
+        if let clamdscan = ClamAVService.scanner {
+            let arguments = ClamAVService.configurationArguments + ["--fdpass", "--no-summary", "--stdout", file.path]
+            let result = Shell.run(clamdscan, arguments, timeout: 120)
+            if !daemonUnavailable(result) {
                 return clamVerdict(result, file: file, engine: "ClamAV")
+            }
+            if ClamAVService.isLoaded() {
+                // Give launchd time to restart the daemon before loading a second signature database.
+                let retry = Shell.run(clamdscan, ["--wait"] + arguments, timeout: 150)
+                if !daemonUnavailable(retry) {
+                    return clamVerdict(retry, file: file, engine: "ClamAV")
+                }
             }
         }
         guard let clamscan = Shell.findTool("clamscan") else {
@@ -62,6 +71,12 @@ enum ScanEngine {
         }
         let result = Shell.run(clamscan, ["--no-summary", "--stdout", "--alert-exceeds-max=yes", file.path], timeout: 300)
         return clamVerdict(result, file: file, engine: "ClamAV (on demand)")
+    }
+
+    private static func daemonUnavailable(_ result: ShellResult) -> Bool {
+        guard result.status == 2 || result.status == 21 else { return false }
+        let errors = ["can't connect", "could not connect", "failed to connect", "can't parse clamd", "no reply from clamd", "no response from clamd"]
+        return errors.contains { result.combined.localizedCaseInsensitiveContains($0) }
     }
 
     private static func clamVerdict(_ result: ShellResult, file: URL, engine: String) -> EngineResult {

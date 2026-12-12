@@ -6,6 +6,7 @@ final class Settings: ObservableObject {
         static let watchDesktop = "watch.desktop"
         static let watchApplications = "watch.applications"
         static let yaraEnabled = "scan.yara"
+        static let clamAVPaused = "scan.clamAVPaused"
         static let maxFileSize = "scan.maxFileSizeMB"
         static let unlimitedFileSize = "scan.unlimitedFileSize"
         static let alertsEnabled = "alerts.enabled"
@@ -28,6 +29,10 @@ final class Settings: ObservableObject {
     }
     @Published var yaraEnabled: Bool {
         didSet { defaults.set(yaraEnabled, forKey: Key.yaraEnabled) }
+    }
+    var clamAVPaused: Bool {
+        get { defaults.bool(forKey: Key.clamAVPaused) }
+        set { defaults.set(newValue, forKey: Key.clamAVPaused) }
     }
     @Published var maxFileSizeMB: Int {
         didSet { defaults.set(maxFileSizeMB, forKey: Key.maxFileSize) }

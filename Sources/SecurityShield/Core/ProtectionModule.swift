@@ -123,12 +123,16 @@ enum ModuleKind: String, CaseIterable, Identifiable, Codable {
 
 enum ModuleStatus: String {
     case active
+    case ready
     case inactive
     case notInstalled
+
+    var isProtected: Bool { self == .active || self == .ready }
 
     var label: String {
         switch self {
         case .active: return "Active"
+        case .ready: return "Ready"
         case .inactive: return "Off"
         case .notInstalled: return "Not Installed"
         }
@@ -136,7 +140,7 @@ enum ModuleStatus: String {
 
     var color: Color {
         switch self {
-        case .active: return Color(red: 0.20, green: 0.78, blue: 0.35)
+        case .active, .ready: return Color(red: 0.20, green: 0.78, blue: 0.35)
         case .inactive: return Color(red: 1.0, green: 0.62, blue: 0.04)
         case .notInstalled: return Color(nsColor: .tertiaryLabelColor)
         }
@@ -145,6 +149,7 @@ enum ModuleStatus: String {
     var symbol: String {
         switch self {
         case .active: return "checkmark.circle.fill"
+        case .ready: return "checkmark.circle"
         case .inactive: return "pause.circle.fill"
         case .notInstalled: return "circle.dashed"
         }
@@ -155,6 +160,10 @@ struct ProtectionModule: Identifiable, Hashable {
     let kind: ModuleKind
     var status: ModuleStatus
     var detail: String
+    var canStart = false
+    var canStop = false
+    var canOpen = false
+    var needsSetup = false
 
     var id: String { kind.rawValue }
 
