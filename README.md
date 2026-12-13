@@ -24,37 +24,20 @@ Security Shield מציג במקום אחד את מצב ההגנה של המחש�
 ## דרישות מערכת
 
 - macOS 14 ומעלה, על Apple Silicon או Intel.
-- Xcode או כלי הפיתוח של Apple, כדי להריץ `swift build` וליצור את האייקון.
 - Homebrew. הוא נדרש כדי להתקין את הכלים מתוך האפליקציה. אפשר להתקין אותו מ-<https://brew.sh>.
 - הרשאה לתיקיות Downloads ו-Desktop. macOS מבקש אותה בפעם הראשונה, והיא נדרשת לניטור קבצים.
 - סיסמת מנהל כדי להפעיל את חומת האש של macOS.
 
 ## התקנה
 
-1. שכפל את המאגר ועבור לתיקייה שלו.
-2. הרץ:
+1. הורד את קובץ ה DMG וגרור את האפליקציה לתיקיית האפליקציות.
+  
+2. אם macOS חוסם את הפתיחה הראשונה, עבור להגדרות המערכת > פרטיות ואבטחה > גלול למטה > הפעל בכל מקרה. תתבקש להזין את סיסמת המנהל. 
 
-   ```bash
-   ./build.sh
-   ```
-
-   הסקריפט בונה את האפליקציה וכותב אותה אל `build/Security Shield.app`.
-
-3. אם macOS חוסם את הפתיחה הראשונה, לחץ ימני על האפליקציה ובחר **Open**.
-   אפשר גם להסיר את סימן ההסגר:
-
-   ```bash
-   xattr -dr com.apple.quarantine "build/Security Shield.app"
-   ```
-
-4. פתח את האפליקציה, ואשר את בקשת ההרשאה לתיקיות שבהן אתה רוצה ניטור.
-5. בהגדרות לחץ **Set Up ClamAV**. הפעולה הראשונה יוצרת את קובצי ההגדרות, מורידה את מסד החתימות ומפעילה את השירות. ההורדה הראשונה גדולה.
+3. פתח את האפליקציה, ואשר את בקשת ההרשאה לתיקיות שבהן אתה רוצה ניטור.
+4. בהגדרות לחץ **Set Up ClamAV**. הפעולה הראשונה יוצרת את קובצי ההגדרות, מורידה את מסד החתימות ומפעילה את השירות. ההורדה הראשונה גדולה.
 
 ## הרצה
-
-```bash
-open "build/Security Shield.app"
-```
 
 האפליקציה רצה בסרגל התפריטים. אין לה אייקון ב-Dock.
 האייקון משתנה לפי מצב ההגנה, ומהתפריט נפתחים לוח הבקרה, הסריקה המהירה וההגדרות.
@@ -77,48 +60,6 @@ BIN="build/Security Shield.app/Contents/MacOS/SecurityShield"
 "$BIN" --scan /path/to/file  # 0 = נקי, 1 = איום, 2 = סריקה חלקית
 ```
 
-## מבנה הפרויקט
-
-```
-Package.swift                 הגדרת Swift Package, פלטפורמה macOS 14 ותלות ב-Sparkle
-build.sh                      בנייה ועטיפת הקובץ הרציף ב-build/Security Shield.app
-release.sh                    בנייה, אריזה ל-ZIP וכתיבת appcast.xml חתום
-appcast.xml                   עדכון העדכונים שקריאה Sparkle
-Resources/Info.plist          הגדרות האפליקציה: מספר גרסה, סרגל תפריטים בלבד
-security shield.icon          מקור האייקון ל-Icon Composer
-Sources/SecurityShield/
-  App.swift                   MenuBarExtra, החלון הראשי ומצב שורת פקודה
-  Core/
-    AppState.swift            המודל הראשי, תיאום סריקות והסגר
-    ProtectionDetector.swift  תמונת מצב של כל השכבות
-    ProtectionModule.swift    רשימת השכבות והמצבים
-    ClamAVService.swift       מיקום ClamAV, הגדרות, יומן ומצב השירות
-    Installer.swift           Homebrew, ClamAV וחומת אש
-    FirewallProtection.swift  קריאה ושינוי של מצב חומת האש
-    VendorProtection.swift    שליטה בכלי Objective-See
-    FolderWatcher.swift       ניטור קבצים עם FSEvents
-    ScanEngine.swift          ClamAV ו-YARA, ניתוח הפלט
-    QuarantineStore.swift     העברה, שחזור ומחיקה של קבצים בהסגר
-    ThreatProcessResponse.swift  עצירת תהליכים שמריצים קובץ בהסגר
-    Notifier.swift            התראות macOS עם פעולות
-    AuditLog.swift            יומן מקומי בפורמט JSON
-    Settings.swift            העדפות ורשימת החרגות
-    LaunchAtLogin.swift       הפעלה בהתחברות
-    AppUpdater.swift          עדכונים חתומים דרך Sparkle
-    Seed.swift, Shell.swift, FileIdentity.swift   עזר פנימי
-  Design/Theme.swift          צבעים וסגנון
-  Views/                      מסכי SwiftUI
-```
-
-## הרצת בדיקות
-
-לפרויקט אין עדיין חבילת בדיקות אוטומטיות.
-בדוק שינוי כך:
-
-1. בנה: `./build.sh`.
-2. בדוק את מצב השכבות: `"$BIN" --status`.
-3. בדוק סריקה עם קובץ הבדיקה של EICAR, או עם קובץ נקי. התוצאה חייבת להיות 1 לאיום ו-0 לקובץ נקי.
-4. בדוק שהאפליקציה עולה מהסרגל, ושהמסכים מציגים את המצב הנכון.
 
 ## פתרון תקלות
 
